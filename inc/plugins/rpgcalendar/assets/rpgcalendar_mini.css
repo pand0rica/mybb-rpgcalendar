@@ -125,3 +125,8 @@
     .rpgcalendar_mini_month,
     .rpgcalendar_mini_month:only-child { flex: 1 1 100%; }
 }
+
+/* Scene participants in the popover: finished (check) / open (circle) */
+.rpgcalendar_mini_pop_item .rpgcalendar_participant { font-size: 0.9em; white-space: nowrap; }
+.rpgcalendar_mini_pop_item .rpgcalendar_participant--done { color: #16a34a; }
+.rpgcalendar_mini_pop_item .rpgcalendar_participant--open { color: #d97706; }

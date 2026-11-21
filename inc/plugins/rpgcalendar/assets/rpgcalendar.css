@@ -79,6 +79,20 @@
     text-overflow: ellipsis;
 }
 
+/* Scene participants: character name + finished (check) / open (circle) */
+.rpgcalendar_participants {
+    opacity: 0.85;
+    font-size: 0.9em;
+}
+
+.rpgcalendar_participant--done {
+    color: #16a34a;
+}
+
+.rpgcalendar_participant--open {
+    color: #d97706;
+}
+
 .rpgcalendar_event a {
     text-decoration: none;
 }

@@ -96,6 +96,13 @@ class Rpgcalendar_Mini
                                     . (($item['edge'] ?? '') === 'end' ? ' · ' . $lang->rpgcalendar_mini_edge_end : ''),
                                 'title' => $item['title'],
                                 'url'   => $item['url'],
+                                'who'   => array_map(function ($p) use ($lang) {
+                                    return [
+                                        'name' => (string)$p['name'],
+                                        'done' => !empty($p['done']),
+                                        'tip'  => !empty($p['done']) ? $lang->rpgcalendar_participant_done : $lang->rpgcalendar_participant_open,
+                                    ];
+                                }, $item['participants'] ?? []),
                             ];
                         }
                         $payload = [

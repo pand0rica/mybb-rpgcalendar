@@ -350,6 +350,7 @@ function plotcp_rpgcalendar_collect(array &$args)
         'important'     => true,                // optional, default true
         'badge'         => 'plot',              // optional CSS badge suffix
         'calendar_key'  => 'plotcat-5',         // optional: assign to a virtual sub-calendar
+        'participants'  => [['name' => 'Charname', 'done' => false]], // optional: who is in it + finished state (shown as name ✓/○)
         'default_color' => '#a855f7',           // optional: #rrggbb, user preference overrides it
     ];
 }
