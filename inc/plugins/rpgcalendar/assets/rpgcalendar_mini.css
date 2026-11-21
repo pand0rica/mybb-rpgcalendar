@@ -129,4 +129,4 @@
 /* Scene participants in the popover: finished (check) / open (cross) */
 .rpgcalendar_mini_pop_item .rpgcalendar_participant { font-size: 0.9em; white-space: nowrap; }
 .rpgcalendar_mini_pop_item .rpgcalendar_participant--done { color: #16a34a; }
-.rpgcalendar_mini_pop_item .rpgcalendar_participant--open { color: #d97706; }
+.rpgcalendar_mini_pop_item .rpgcalendar_participant--open { color: #dc2626; }
