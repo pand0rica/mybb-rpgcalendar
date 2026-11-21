@@ -79,7 +79,7 @@
     text-overflow: ellipsis;
 }
 
-/* Scene participants: character name + finished (check) / open (circle) */
+/* Scene participants: character name + finished (check) / open (cross) */
 .rpgcalendar_participants {
     opacity: 0.85;
     font-size: 0.9em;

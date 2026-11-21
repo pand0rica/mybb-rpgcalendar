@@ -116,7 +116,7 @@ class Rpgcalendar_Frontend
      */
     /**
      * Small "who is in this" marker for provider events (scenes): one entry per
-     * character with a finished (✓) or open (○) symbol. Returns ready-to-print
+     * character with a finished (✓) or open (✗) symbol. Returns ready-to-print
      * HTML (escaped) or '' when the event carries no participants.
      *
      * @param array $event Normalized event (optional key 'participants')
@@ -135,7 +135,7 @@ class Rpgcalendar_Frontend
             $name  = htmlspecialchars_uni((string)$p['name']);
             $tip   = htmlspecialchars_uni($done ? $lang->rpgcalendar_participant_done : $lang->rpgcalendar_participant_open);
             $parts[] = '<span class="rpgcalendar_participant rpgcalendar_participant--' . ($done ? 'done' : 'open')
-                . '" title="' . $tip . '">' . ($name !== '' ? $name . ' ' : '') . ($done ? '&#10003;' : '&#9675;') . '</span>';
+                . '" title="' . $tip . '">' . ($name !== '' ? $name . ' ' : '') . ($done ? '&#10003;' : '&#10007;') . '</span>';
         }
 
         return ' <span class="rpgcalendar_participants">' . implode(' ', $parts) . '</span>';
