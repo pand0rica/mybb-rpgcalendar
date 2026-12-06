@@ -114,6 +114,33 @@ class Rpgcalendar_Frontend
      * Inline style for an event chip from an effective #rrggbb colour:
      * a solid left border plus a translucent background (like the CSS badges).
      */
+    /**
+     * Small "who is in this" marker for provider events (scenes): one entry per
+     * character with a finished (✓) or open (✗) symbol. Returns ready-to-print
+     * HTML (escaped) or '' when the event carries no participants.
+     *
+     * @param array $event Normalized event (optional key 'participants')
+     */
+    public static function participantsHtml(array $event): string
+    {
+        global $lang;
+
+        if (empty($event['participants']) || !is_array($event['participants'])) {
+            return '';
+        }
+
+        $parts = [];
+        foreach ($event['participants'] as $p) {
+            $done  = !empty($p['done']);
+            $name  = htmlspecialchars_uni((string)$p['name']);
+            $tip   = htmlspecialchars_uni($done ? $lang->rpgcalendar_participant_done : $lang->rpgcalendar_participant_open);
+            $parts[] = '<span class="rpgcalendar_participant rpgcalendar_participant--' . ($done ? 'done' : 'open')
+                . '" title="' . $tip . '">' . ($name !== '' ? $name . ' ' : '') . ($done ? '&#10003;' : '&#10007;') . '</span>';
+        }
+
+        return ' <span class="rpgcalendar_participants">' . implode(' ', $parts) . '</span>';
+    }
+
     public static function eventStyle(string $hex): string
     {
         $hex = self::sanitizeColor($hex);

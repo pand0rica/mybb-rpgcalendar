@@ -471,6 +471,7 @@ class Rpgcalendar_Engine
                         'title' => (string)($e['title'] ?? ''),
                         'url'   => (string)($e['url'] ?? ''),
                         'edge'  => $edge,
+                        'participants' => isset($e['participants']) && is_array($e['participants']) ? $e['participants'] : [],
                     ];
                     if ($rank[$type] > $rank[$kind]) {
                         $kind = $type;
@@ -990,7 +991,19 @@ class Rpgcalendar_Engine
             $color = '';
         }
 
+        // Optional participants [['name' => string, 'done' => bool], ...] (scenes:
+        // which character it belongs to + finished state). Raw text, escaped on render.
+        $participants = [];
+        if (isset($provided['participants']) && is_array($provided['participants'])) {
+            foreach ($provided['participants'] as $p) {
+                if (is_array($p) && isset($p['name']) && trim((string)$p['name']) !== '') {
+                    $participants[] = ['name' => trim((string)$p['name']), 'done' => !empty($p['done'])];
+                }
+            }
+        }
+
         return [
+            'participants' => $participants,
             'id'           => isset($provided['id']) ? preg_replace('/[^a-zA-Z0-9_-]/', '', (string)$provided['id']) : 'provided-0',
             'source'       => isset($provided['source']) ? preg_replace('/[^a-z0-9_-]/', '', strtolower((string)$provided['source'])) : 'plot',
             'title'        => $title,

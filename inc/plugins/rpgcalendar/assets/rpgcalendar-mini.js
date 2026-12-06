@@ -64,6 +64,12 @@
             } else {
                 li.appendChild(el('span', '', item.title));
             }
+            (item.who || []).forEach(function (p) {
+                var s = el('span', 'rpgcalendar_participant rpgcalendar_participant--' + (p.done ? 'done' : 'open'),
+                    ' ' + (p.name ? p.name + ' ' : '') + (p.done ? '✓' : '✗'));
+                s.title = p.tip || '';
+                li.appendChild(s);
+            });
             list.appendChild(li);
         });
         if (list.childNodes.length) { pop.appendChild(list); }

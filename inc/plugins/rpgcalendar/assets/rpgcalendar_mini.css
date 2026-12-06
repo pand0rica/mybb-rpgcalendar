@@ -147,3 +147,8 @@
 
 /* h4w: UserCP menu icon (the theme draws the others as FontAwesome glyphs via :before) */
 .usercp_nav_rpgcalendar:before { content: "\f133"; }
+
+/* Scene participants in the popover: finished (check) / open (cross) */
+.rpgcalendar_mini_pop_item .rpgcalendar_participant { font-size: 0.9em; white-space: nowrap; }
+.rpgcalendar_mini_pop_item .rpgcalendar_participant--done { color: #16a34a; }
+.rpgcalendar_mini_pop_item .rpgcalendar_participant--open { color: #dc2626; }

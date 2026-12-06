@@ -579,6 +579,7 @@ if ($rpgcalendar_action === 'day') {
         $row_type   = isset($lang->$source_key) ? htmlspecialchars_uni($lang->$source_key) : htmlspecialchars_uni($event['source']);
 
         $title_text = $rpgcalendar_html_titles ? $event['title'] : htmlspecialchars_uni($event['title']);
+        $title_text .= Rpgcalendar_Frontend::participantsHtml($event);
         if (($event['source'] ?? '') === 'weather') {
             $wlabel = rpgcalendar_weather_label((string)$event['condition']);
             $wnote  = (string)($event['note'] ?? '');
@@ -1796,6 +1797,7 @@ foreach ($month_data['grid'] as $week) {
                 ? $event['title']
                 : htmlspecialchars_uni($event['title']);
             $event_title_attr = htmlspecialchars_uni(strip_tags($event['title']));
+            $event_title     .= Rpgcalendar_Frontend::participantsHtml($event);
 
             // Weather/holiday chips carry a symbol (image or emoji) before the
             // text and build their own tooltip (location + condition).
