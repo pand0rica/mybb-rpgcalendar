@@ -3,9 +3,10 @@
 All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [1.4.0] - 2026-12-06
 
 ### Added
+- **UserCP menu entry for the calendar settings.** The per-account mini calendar settings page is linked from the UserCP menu and is rendered inside the UserCP layout (menu, UserCP stylesheets, grouped form, aligned checkboxes).
 - **Index mini calendar.** Compact Mon–Sun calendar for the forum index or header showing all current in-play months (`current_inplay`), with priority highlighting (birthday < event/plot < scene), a full-moon glow, a day popover and a collapse toggle. Template variables `{$rpgcalendar_mini_inplay}` / `{$rpgcalendar_mini_header}`.
 - **Per-account mini calendar settings** (`rpgcalendar.php?action=minisettings`, new table `rpgcalendar_user_settings`): on/off, position, and what to show (birthdays, events/plots, scenes, full moon). New ACP settings: master switch, default on/off, default position.
 - **Scenes via provider hook.** Provider events with `source = 'scene'` (delivered by the Logbook plugin) get their own highlight in the mini calendar.
@@ -34,6 +35,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/).
 - German: “Nach einem Benutzer suchen” → “Nach einem Account suchen”.
 
 ### Fixed
+- **Important-events table: description excerpts now render MyCode.** Links and other rendered MyCode are kept, and long descriptions are shortened without cutting open tags.
 - **Multi-day events now show on every day of their span, not just the first.** The end date
   was only read when a separate *Multi-day* checkbox was ticked; anyone who filled in an end
   date but left that box unchecked had the end date silently discarded (`end = start`), so the
